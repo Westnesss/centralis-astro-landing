@@ -1,0 +1,94 @@
+﻿---
+// Problem and Value Proposition section for Centralis
+interface Item {
+  title: string;
+  description: string;
+}
+
+const problems: Item[] = [
+  {
+    title: "Fragmented academic files",
+    description:
+      "Lecture slides, PDFs, lab guides, and notes are scattered across emails, chat threads, and personal drives.",
+  },
+  {
+    title: "Slow keyword search",
+    description:
+      "Traditional file search fails when students need answers by concept instead of exact filenames.",
+  },
+  {
+    title: "Uncontrolled storage usage",
+    description:
+      "Teams lack clear visibility into document quotas, versions, and workspace limits across semesters.",
+  },
+];
+
+const values: Item[] = [
+  {
+    title: "Unified academic workspace",
+    description:
+      "Centralizes subjects, course materials, and team documentation in one structured platform for FICA-UCE.",
+  },
+  {
+    title: "RAG semantic search",
+    description:
+      "Powered by ChromaDB embeddings so students query course concepts in natural language with cited context.",
+  },
+  {
+    title: "Smart quota & polyglot storage",
+    description:
+      "Combines relational metadata and vector storage with predictable quota management and role-based access.",
+  },
+];
+---
+
+<section id="problem-value" class="border-t border-slate-800 bg-slate-950 py-20 text-slate-100">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="mb-12 max-w-2xl">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-indigo-400">
+        Why Centralis
+      </p>
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+        From scattered files to an intelligent academic workspace
+      </h2>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2">
+      <!-- Problem Block -->
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-8">
+        <div class="mb-6 flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-slate-950 text-sm font-bold text-indigo-400">
+            01
+          </span>
+          <h3 class="text-2xl font-semibold text-slate-100">The Problem</h3>
+        </div>
+        <ul class="space-y-5">
+          {problems.map((item) => (
+            <li class="border-l-2 border-slate-700 pl-4">
+              <h4 class="font-semibold text-slate-100">{item.title}</h4>
+              <p class="mt-1 text-sm leading-relaxed text-slate-400">{item.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Value Proposition Block -->
+      <div class="rounded-2xl border border-indigo-500/40 bg-slate-900 p-8 shadow-lg shadow-indigo-950/30">
+        <div class="mb-6 flex items-center gap-3">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">
+            02
+          </span>
+          <h3 class="text-2xl font-semibold text-slate-100">Our Value Proposition</h3>
+        </div>
+        <ul class="space-y-5">
+          {values.map((item) => (
+            <li class="border-l-2 border-indigo-500 pl-4">
+              <h4 class="font-semibold text-slate-100">{item.title}</h4>
+              <p class="mt-1 text-sm leading-relaxed text-slate-300">{item.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

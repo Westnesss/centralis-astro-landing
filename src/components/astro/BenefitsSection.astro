@@ -1,0 +1,62 @@
+﻿---
+// Key benefits section tailored for students and faculty
+interface BenefitGroup {
+  audience: string;
+  summary: string;
+  points: string[];
+}
+
+const groups: BenefitGroup[] = [
+  {
+    audience: "For Students",
+    summary: "Spend less time hunting for slides and more time understanding core concepts.",
+    points: [
+      "Instant answers across PDFs, syllabi, and lab guides via semantic search.",
+      "Organized course workspaces that keep team projects versioned and accessible.",
+      "Clear storage quota alerts so large assignments never fail unexpectedly.",
+    ],
+  },
+  {
+    audience: "For Faculty & TAs",
+    summary: "Maintain a single source of truth across cohorts with minimal overhead.",
+    points: [
+      "Centralized distribution of updated materials with institutional access rules.",
+      "Structured audit visibility over uploaded documents and active workspaces.",
+      "Reusable subject templates ready for every new academic semester.",
+    ],
+  },
+];
+---
+
+<section id="benefits" class="border-t border-slate-800 bg-slate-950 py-20 text-slate-100">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="mb-12 max-w-2xl">
+      <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-indigo-400">
+        Benefits
+      </p>
+      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+        Designed for both students and educators
+      </h2>
+      <p class="mt-3 text-base text-slate-400">
+        Centralis removes everyday friction across learning, collaboration, and course administration.
+      </p>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-2">
+      {groups.map((group) => (
+        <div class="rounded-2xl border border-slate-800 bg-slate-900 p-8">
+          <h3 class="text-xl font-semibold text-indigo-400">{group.audience}</h3>
+          <p class="mt-2 text-sm text-slate-400">{group.summary}</p>
+          <ul class="mt-6 space-y-3">
+            {group.points.map((point) => (
+              <li class="flex items-start gap-3 text-sm text-slate-200">
+                <span class="mt-1 inline-block h-2 w-2 shrink-0 rounded-full bg-indigo-500" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
