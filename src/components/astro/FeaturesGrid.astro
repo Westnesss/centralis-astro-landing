@@ -1,0 +1,99 @@
+﻿---
+// Reusable Astro component demonstrating Props and Slots
+export interface FeatureItem {
+  badge: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading?: string;
+  subtitle?: string;
+  features?: FeatureItem[];
+}
+
+const defaultFeatures: FeatureItem[] = [
+  {
+    badge: "RAG",
+    title: "Semantic Document Search",
+    description:
+      "Retrieve relevant passages across PDFs and notes using ChromaDB vector similarity instead of fragile keyword matching.",
+  },
+  {
+    badge: "MCP",
+    title: "Context-Aware AI Tools",
+    description:
+      "Expose workspace tools via Model Context Protocol so study assistants stay grounded in official course material.",
+  },
+  {
+    badge: "RBAC",
+    title: "Institutional Access Control",
+    description:
+      "Protect subjects and shared resources with role-based permissions tailored for students, teaching assistants, and faculty.",
+  },
+  {
+    badge: "DB",
+    title: "Polyglot Persistence",
+    description:
+      "Store structured metadata in PostgreSQL while keeping embeddings indexed inside ChromaDB for fast hybrid queries.",
+  },
+  {
+    badge: "QUOTA",
+    title: "Storage Quota Management",
+    description:
+      "Track document uploads, size limits, and workspace usage in real time with proactive upgrade warnings.",
+  },
+  {
+    badge: "API",
+    title: "Modular REST & Webhooks",
+    description:
+      "Connect web, desktop, and mobile clients through documented endpoints and real-time webhook notifications.",
+  },
+];
+
+const {
+  id = "features",
+  eyebrow = "Core Capabilities",
+  heading = "Built for modern university workflows",
+  subtitle = "Reusable modular features powered by Astro Props and Slots for flexible content composition.",
+  features = defaultFeatures,
+} = Astro.props;
+---
+
+<section id={id} class="border-t border-slate-800 bg-slate-950 py-20 text-slate-100">
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-indigo-400">
+          {eyebrow}
+        </p>
+        <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{heading}</h2>
+        <p class="mt-3 text-base text-slate-400">{subtitle}</p>
+      </div>
+
+      <!-- Optional slot for extra header actions (e.g., CTA button or badge) -->
+      <div class="shrink-0">
+        <slot name="header-action" />
+      </div>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map((feature) => (
+        <article class="flex h-full flex-col rounded-2xl border border-slate-800 bg-slate-900 p-6 transition hover:border-indigo-500/60">
+          <span class="mb-4 inline-flex w-fit rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-indigo-400">
+            {feature.badge}
+          </span>
+          <h3 class="text-lg font-semibold text-slate-100">{feature.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">{feature.description}</p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Default slot for injecting additional content such as the React island -->
+    <div class="mt-12">
+      <slot />
+    </div>
+  </div>
+</section>
