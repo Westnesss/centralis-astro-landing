@@ -3,7 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/astro/Header.astro';
 import Hero from '../components/astro/Hero.astro';
 import AboutSection from '../components/astro/AboutSection.astro';
+import ProblemValue from '../components/astro/ProblemValue.astro';
+import FeaturesGrid from '../components/astro/FeaturesGrid.astro';
+import QuotaCalculator from '../components/islands/QuotaCalculator.tsx';
+import BenefitsSection from '../components/astro/BenefitsSection.astro';
 import TechStack from '../components/astro/TechStack.astro';
+import DemoShowcase from '../components/astro/DemoShowcase.astro';
+import TeamSection from '../components/astro/TeamSection.astro';
+import CtaBanner from '../components/astro/CtaBanner.astro';
 import Footer from '../components/astro/Footer.astro';
 ---
 <BaseLayout
@@ -14,7 +21,14 @@ import Footer from '../components/astro/Footer.astro';
   <main>
     <Hero />
     <AboutSection />
+    <ProblemValue />
+    <FeaturesGrid />
+    <QuotaCalculator client:visible />
+    <BenefitsSection />
     <TechStack />
+    <DemoShowcase />
+    <TeamSection />
+    <CtaBanner />
   </main>
   <Footer />
 </BaseLayout>
