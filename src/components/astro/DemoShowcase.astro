@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import loginPreview from '../../assets/centralis-login-ui.png';
+import libraryPreview from '../../assets/centralis-library-ui.png';
+import architecturePreview from '../../assets/centralis-rag-architecture.svg';
+
+interface ShowcaseItem {
+  title: string;
+  tag: string;
+  description: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+const showcaseItems: ShowcaseItem[] = [
+  {
+    title: 'Institutional Authentication',
+    tag: 'Security & RBAC',
+    description:
+      'Role-based access restricted to @uce.edu.ec institutional accounts with JWT session management and environment-aware Swagger protection.',
+    image: loginPreview,
+    alt: 'Centralis web login screen deployed on Amazon S3 showing institutional email authentication form',
+  },
+  {
+    title: 'Academic PDF Library',
+    tag: 'Workspace UI',
+    description:
+      'Organized course repository where students upload study PDFs, filter by subject or personal folder, and monitor storage quota usage.',
+    image: libraryPreview,
+    alt: 'Centralis Library dashboard showing uploaded PDF documents, course filters, and navigation sidebar',
+  },
+  {
+    title: 'RAG & MCP Pipeline',
+    tag: 'AI & Polyglot Data',
+    description:
+      'Semantic document indexing in ChromaDB paired with audited PostgreSQL persistence, Spring Boot hexagonal services, and MCP orchestration.',
+    image: architecturePreview,
+    alt: 'Diagram illustrating Centralis multi-platform UI, Spring Boot API, ChromaDB vectors, and PostgreSQL persistence',
+  },
+];
+---
+
+<section id="demo" aria-labelledby="demo-heading" class="mx-auto max-w-6xl px-4 py-16">
+  <div class="max-w-2xl">
+    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">
+      Live System Preview
+    </span>
+    <h2 id="demo-heading" class="mt-2 text-3xl font-bold tracking-tight text-white">
+      Platform Demonstration
+    </h2>
+    <p class="mt-3 text-slate-300 leading-relaxed">
+      Explore how Centralis integrates institutional authentication, academic document management,
+      and semantic AI retrieval across a cloud-native architecture.
+    </p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {showcaseItems.map((item) => (
+      <article class="flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900 transition-colors hover:border-indigo-500/60">
+        <div class="aspect-video w-full overflow-hidden border-b border-slate-800 bg-slate-950">
+          <Image
+            src={item.image}
+            alt={item.alt}
+            widths={[400, 800]}
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            class="h-full w-full object-cover object-top"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="flex flex-1 flex-col p-6">
+          <span class="w-fit rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-medium text-indigo-300">
+            {item.tag}
+          </span>
+          <h3 class="mt-3 text-lg font-semibold text-white">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">{item.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
