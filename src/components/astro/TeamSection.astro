@@ -1,0 +1,84 @@
+---
+interface TeamMember {
+  name: string;
+  initials: string;
+  handle: string;
+  role: string;
+  responsibilities: string;
+}
+
+const teamMembers: TeamMember[] = [
+  {
+    name: 'Bryan David Chalán',
+    initials: 'DC',
+    handle: '@Westnesss',
+    role: 'Astro Architect & Core UI / Deploy',
+    responsibilities:
+      'Designed the base Astro layout, SEO and Open Graph metadata, core landing sections, Tailwind CSS v4 setup, and automated Vercel deployment.',
+  },
+  {
+    name: 'Alexander Chicango',
+    initials: 'AC',
+    handle: '@Alex280201',
+    role: 'Islands & Interactive Components',
+    responsibilities:
+      'Built reusable Astro components using Props and Slots, structured Problem/Value and Benefits sections, and integrated the React QuotaCalculator island.',
+  },
+  {
+    name: 'Bryan Javier Flores',
+    initials: 'BF',
+    handle: '@BryanFlores-S',
+    role: 'UI/UX, Assets, Responsive & Lighthouse',
+    responsibilities:
+      'Implemented optimized image showcase with astro:assets, team and CTA sections, responsive accessibility review, and Google Lighthouse performance audits.',
+  },
+  {
+    name: 'Jhonatan Mateo Males',
+    initials: 'MM',
+    handle: '@Mate0Males',
+    role: 'Theoretical Research & Technical Report',
+    responsibilities:
+      'Authored the Astro Framework theoretical research, 16-concept technical reference with code examples, APA 7th edition bibliography, and final PDF report.',
+  },
+];
+---
+
+<section id="team" aria-labelledby="team-heading" class="mx-auto max-w-6xl px-4 py-16">
+  <div class="max-w-2xl">
+    <span class="text-xs font-semibold uppercase tracking-wider text-indigo-400">
+      Group 8 · FICA-UCE
+    </span>
+    <h2 id="team-heading" class="mt-2 text-3xl font-bold tracking-tight text-white">
+      Development Team
+    </h2>
+    <p class="mt-3 text-slate-300 leading-relaxed">
+      Seventh-semester Information Systems Engineering students at Central University of Ecuador
+      collaborating across architecture, frontend islands, quality assurance, and technical research.
+    </p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    {teamMembers.map((member) => (
+      <article class="flex flex-col rounded-xl border border-slate-800 bg-slate-900 p-6 transition-colors hover:border-indigo-500/60">
+        <div class="flex items-center gap-3">
+          <div
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-indigo-500/40 bg-indigo-500/15 text-sm font-bold text-indigo-300"
+            aria-hidden="true"
+          >
+            {member.initials}
+          </div>
+          <div>
+            <h3 class="text-base font-semibold text-white">{member.name}</h3>
+            <p class="text-xs text-slate-400">{member.handle}</p>
+          </div>
+        </div>
+        <p class="mt-4 text-xs font-semibold uppercase tracking-wide text-indigo-400">
+          {member.role}
+        </p>
+        <p class="mt-2 text-sm leading-relaxed text-slate-300">
+          {member.responsibilities}
+        </p>
+      </article>
+    ))}
+  </div>
+</section>
